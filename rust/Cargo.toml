@@ -1,0 +1,53 @@
+[package]
+name = "tokenscope"
+version = "0.1.0"
+edition = "2021"
+authors = ["thomas"]
+license = "MIT"
+description = "3D token geometry, multi-layer heatmaps, clustering, and compression engine for LLM embeddings."
+repository = "https://github.com/yourname/tokenscope"
+readme = "README.md"
+
+# Enable LTO + optimized codegen for release builds
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[dependencies]
+# Core numerical stack
+ndarray = { version = "0.15", features = ["rayon"] }
+ndarray-npy = "0.8"
+
+# TSNE projection
+rune-tsne = "0.1"
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Error handling
+anyhow = "1"
+
+# Parallelism
+rayon = "1.10"
+
+# Logging (structured + pretty)
+log = "0.4"
+env_logger = "0.11"
+
+# Optional: visualization-ready math types
+nalgebra = "0.32"
+
+# Optional: random sampling for k-means++
+rand = "0.8"
+
+# Optional: future GPU acceleration (wgpu)
+# Uncomment when ready
+# wgpu = "0.19"
+# pollster = "0.3"
+
+# Optional: CLI argument parsing
+clap = { version = "4.5", features = ["derive"] }
