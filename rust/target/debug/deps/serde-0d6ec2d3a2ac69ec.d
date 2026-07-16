@@ -1,0 +1,14 @@
+C:\Users\thomas price\Desktop\tokenscope\rust\target\debug\deps\serde-0d6ec2d3a2ac69ec.d: C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\thomas\ price\Desktop\tokenscope\rust\target\debug\build\serde-38142dd3d0018dab\out/private.rs
+
+C:\Users\thomas price\Desktop\tokenscope\rust\target\debug\deps\libserde-0d6ec2d3a2ac69ec.rlib: C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\thomas\ price\Desktop\tokenscope\rust\target\debug\build\serde-38142dd3d0018dab\out/private.rs
+
+C:\Users\thomas price\Desktop\tokenscope\rust\target\debug\deps\libserde-0d6ec2d3a2ac69ec.rmeta: C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs C:\Users\thomas\ price\Desktop\tokenscope\rust\target\debug\build\serde-38142dd3d0018dab\out/private.rs
+
+C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs:
+C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs:
+C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs:
+C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs:
+C:\Users\thomas\ price\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs:
+C:\Users\thomas\ price\Desktop\tokenscope\rust\target\debug\build\serde-38142dd3d0018dab\out/private.rs:
+
+# env-dep:OUT_DIR=C:\\Users\\thomas price\\Desktop\\tokenscope\\rust\\target\\debug\\build\\serde-38142dd3d0018dab\\out

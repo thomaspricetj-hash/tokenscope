@@ -1,5 +1,5 @@
 use ndarray::Array3;
-use ndarray_npy::read_npz;
+use ndarray_npy::NpzReader;
 use serde::Deserialize;
 use std::fs::File;
 use std::path::Path;
@@ -8,7 +8,6 @@ use std::path::Path;
 pub struct TokenInfo {
     pub text: String,
 
-    // Future‑proof fields (ignored if not present)
     #[serde(default)]
     pub id: Option<usize>,
 
@@ -25,15 +24,7 @@ pub struct LoadedData {
     pub hidden_dim: usize,
 }
 
-/// Fully upgraded loader:
-/// - validates NPZ structure
-/// - checks shape consistency
-/// - checks token count consistency
-/// - provides detailed diagnostics
 pub fn load_data(npz_path: &str, tokens_path: &str) -> anyhow::Result<LoadedData> {
-    // ------------------------------------------------------------
-    // 1. Validate file existence
-    // ------------------------------------------------------------
     if !Path::new(npz_path).exists() {
         anyhow::bail!("NPZ file not found: {}", npz_path);
     }
@@ -42,17 +33,25 @@ pub fn load_data(npz_path: &str, tokens_path: &str) -> anyhow::Result<LoadedData
     }
 
     // ------------------------------------------------------------
-    // 2. Load NPZ
+    // Load NPZ using NpzReader
     // ------------------------------------------------------------
-    let npz = read_npz(npz_path)
+    let file = File::open(npz_path)
+        .map_err(|e| anyhow::anyhow!("Failed to open NPZ '{}': {}", npz_path, e))?;
+
+    let mut npz = NpzReader::new(file)
         .map_err(|e| anyhow::anyhow!("Failed to read NPZ '{}': {}", npz_path, e))?;
 
-    if !npz.contains_key("layers") {
+    // Correct key check: npz.names() returns Result<Vec<String>>
+    let names = npz
+        .names()
+        .map_err(|e| anyhow::anyhow!("Failed to list NPZ keys: {}", e))?;
+
+    if !names.iter().any(|name| name == "layers") {
         anyhow::bail!("NPZ missing required key 'layers'");
     }
 
-    let layers: Array3<f32> = npz["layers"]
-        .to_owned()
+    let layers: Array3<f32> = npz
+        .by_name("layers")
         .map_err(|e| anyhow::anyhow!("Failed to extract 'layers' array: {}", e))?;
 
     let (num_layers, num_tokens, hidden_dim) = layers.dim();
@@ -67,7 +66,7 @@ pub fn load_data(npz_path: &str, tokens_path: &str) -> anyhow::Result<LoadedData
     }
 
     // ------------------------------------------------------------
-    // 3. Load tokens JSON
+    // Load tokens JSON
     // ------------------------------------------------------------
     let file = File::open(tokens_path)
         .map_err(|e| anyhow::anyhow!("Failed to open tokens file '{}': {}", tokens_path, e))?;
@@ -79,9 +78,6 @@ pub fn load_data(npz_path: &str, tokens_path: &str) -> anyhow::Result<LoadedData
         anyhow::bail!("Tokens JSON contains zero tokens");
     }
 
-    // ------------------------------------------------------------
-    // 4. Validate token count matches NPZ
-    // ------------------------------------------------------------
     if tokens.len() != num_tokens {
         anyhow::bail!(
             "Token count mismatch: NPZ has {} tokens, JSON has {} tokens",
@@ -90,9 +86,6 @@ pub fn load_data(npz_path: &str, tokens_path: &str) -> anyhow::Result<LoadedData
         );
     }
 
-    // ------------------------------------------------------------
-    // 5. Return enriched metadata
-    // ------------------------------------------------------------
     Ok(LoadedData {
         layers,
         tokens,

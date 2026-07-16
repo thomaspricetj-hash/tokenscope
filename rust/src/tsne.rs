@@ -50,12 +50,11 @@ pub fn embed_tokens_3d(token_vecs: Vec<Vec<f64>>) -> Vec<[f64; 3]> {
     };
 
     // ------------------------------------------------------------
-    // 3. Run TSNE
+    // 3. Run TSNE (correct API for rune_tsne)
     // ------------------------------------------------------------
     let tsne = Tsne::new()
         .n_components(3)
         .perplexity(perplexity)
-        .early_exaggeration(12.0)
         .learning_rate(200.0)
         .n_iter(1500);
 
